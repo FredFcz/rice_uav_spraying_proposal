@@ -1,12 +1,10 @@
 # 会话交接快照
-- **Commit**：2026-12-22 | `a17ff3d`
-- **自检**：Codex新开[支持](`7f313c51-b763-49be-8dda-ca0042c51728` READY) | AGY派生[支持]
-- **进度**：Stage1锁定，启Stage2(R1/4)
-- **只读**：`lit_index.md`, `docs/01_survey.md`
+- **日期**：2026-12-22（见最新git log）
+- **会话**：Codex(`7f313c51-b763-49be-8dda-ca0042c51728`,已发3/6) | AGY派生[支持]
+- **进度**：Stage2双签锁定，启Stage3(R1/4)
+- **只读**：`lit_index.md`,`docs/01_survey.md`,`docs/02_innovations.md`
 - **共识**：
-  1. 48入库(近5年44,M2+M3 81.3%),实引43(窗内39)。
-  2. `Q=0.006DvW`(m/s)，按终点分表；20`[待核实]`/5`[待作者确认条件]`。
-  3. Gap1：对比静态/航向前瞻/离线约束预补偿(短斑块/零区/失配)。
-  4. Gap2：开源原型分类-处方-指令表-回读回放；Tier1限模拟，实机归Tier2。
-- **待办**：凝练2–3个小巧思创新点过五维审计。
-- **下步**：读`MASTER_PROMPT.md` Stage2及锁定文件，写`docs/02_innovations.md`交上述Codex审。
+  1. 2创新点+3模块：I1聚集+硬保护+包络(0..K-1分流)；I2逐航段编译(防双计,刚体平移,固定尾窗,共模板)；M3 CLI+参照包(`D_ref`/`D_plan`)+静/动态验收。
+  2. Tier1限模拟执行，实机/沉积/防效/农艺参数列`[待作者确认条件]`。
+- **待办**：Codex主笔`docs/03_experiment.md`(7板块)，AGY审`docs/review_stage3.md`。
+- **下步**：Stage3双签push后停HITL等`/approve`。
