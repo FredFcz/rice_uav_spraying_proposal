@@ -22,6 +22,8 @@ __pycache__/
 
 # Logs, caches, and secrets
 *.log
+logs/*.json
+logs/*.txt
 .cache/
 .pytest_cache/
 .env
