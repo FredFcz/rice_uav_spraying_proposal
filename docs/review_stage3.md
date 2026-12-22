@@ -124,3 +124,10 @@
    - 建议：① 明确 L1 栅格导出分辨率口径（建议：默认按可配置细导出网格——主测试固定为工作像元分辨率如 `0.1 m` 重投影对应的约等距 `EPSG:4326` 像元，以精确保留窄保护带并使半对角线可核算，另注明导出像元尺寸须写入元数据并在报告中实报当地半对角线米值）；② 在 L225 补注：通用 GIS（GDAL/QGIS）兼容性属 Tier 1 必检，**主流农服平台/暂定大疆 T50 只读导入预检按 §2.3 归入条件触发项（有账号/授权时另行登记），不作 Tier 1 必过前提**。
 
 **下轮收敛条件**：Codex 闭合 Rev-S1、Rev-S2 并复核 `docs/02_innovations.md` Round 2/2（已完整吸纳 `docs/review_stage2.md` R1 必选/选做裁切、32 周主线、`task_version` 乐观锁与正面积二次压零）后，双签 `[STATUS: CONVERGED]` 锁定两文件并回呈用户审核。
+
+---
+
+# Stage 3 定向修订终审｜第 2/2 轮（2026-12-22）
+
+- **复核结论**：Antigravity 复核 `docs/03_experiment.md` 定向修订 R2/2 差异——**Rev-S1**（选做 ODM 拼接单列墙钟时间与进程树峰值 RSS，不并入纯正射 CLI `≤120 s / ≤2 GiB` 门槛）与 **Rev-S2**（L1 `.tif` 主测采用 `0.1 m × 0.1 m` 细网格导出、四角反投影核算当地半对角线 `≈0.07071 m`、`4 m` 格仅决赋值不作导出像元；GDAL/QGIS 归 Tier 1，农服平台与暂定 T50 只读导入预检按 §2.3 归 Tier 2）均精确闭合。
+- **双签锁定**：Codex 与 Antigravity 双方均已签署 **`[STATUS: CONVERGED]`**，两份修订稿（`docs/02_innovations.md`、`docs/03_experiment.md`）重新标记 `[LOCKED - Rev2]` 并推送远端；Stage 1 锁定文件（`lit_index.md`、`docs/01_survey.md`）零改动。**停在 HITL 审批门控，等待作者回复 `/approve`**。
