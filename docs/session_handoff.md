@@ -1,9 +1,6 @@
 # 会话交接快照
-- **进度**：Stage1-3全部双签锁定，已获`/approve`，**启Stage4(R1/3)**
-- **只读**：`lit_index.md`,`01_survey.md`,`02_innovations.md`,`03_experiment.md`
+- **进度**：2026-12-22 | **Stage 1–4 全部双签 `[STATUS: CONVERGED]` 锁定**（Stage 4 R3/3，稿本 `38bf6f1`）
+- **锁定只读**：`lit_index.md`、`01_survey.md`、`02_innovations.md`、`03_experiment.md`、`04_proposal.md`、`verification_checklist.md`、`review_stage4.md`
 - **Codex**：`orca_session_id:c36eec9a-ad31-494d-baeb-1a0e4c7aaaa8`
-- **Stage4约束**：
-  1. 南农模板，**10,000-14,000字**(禁超2万)；现状1.5-2千字、综述3.5-4.5千字，禁重复；GB/T7714，2022-2026≥20篇。
-  2. **语态转化**：禁搬脚本细节(PCG64/100ms RSS/11/11构造/变量名)及消极免责，转正向开题表达，留等预算/共模板消融/分层验证/互锁/边界。
-  3. **L1口径**：可配置步长(小尺度校验0.1m，大田适配农服平台按1-5m)。
-  4. **未确认项**：T50协议/曲线/试验田实飞入Tier2；封面/来源/预算留`[待填写]`。
+- **达标**：全文13,857字（现状1,588、综述3,646）；48篇GB/T 7714（近5年44篇）；L1步长0.1m/1–5m；13待填+11待核入清单；T50/曲线/田试归Tier2。
+- **下一步**：补13处`[待填写]`后可`/docx`回填Word，或`/ppt`启Stage 5。
