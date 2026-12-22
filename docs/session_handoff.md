@@ -1,12 +1,14 @@
 # 会话交接快照 (docs/session_handoff.md)
-- **更新时间与最新 Commit**：2026-12-22 | `ad296b0`
-- **环境自检结果**：`orca-cli` 自动新开 Codex [支持]（session `93799d02-9406-497f-a50f-dc6228e84771`） | Antigravity 自动派生会话 [支持]（`ConversationService`）
-- **当前进度**：已完成 Stage 0（Codex 回复 `[STATUS: READY]`），正在执行 Stage 1 本地脚本合表与建库
-- **已锁定只读文件**：无
+- **更新时间与最新 Commit**：2026-12-22 | `Stage1-Locked`
+- **环境自检结果**：`orca-cli` 自动新开 Codex [支持] | Antigravity 自动派生会话 [支持]
+- **当前进度**：已完成 Stage 1（Round 3/4 双签锁定），准备启动 Stage 2（Round 1/4）
+- **已锁定只读文件**：`lit_index.md`, `docs/01_survey.md`
 - **本阶段已达成共识（限 5 条）**：
-  1. 双端工作目录一致确认：`/Volumes/ExpansionDisks/Orca/Workplace/rice_uav_spraying_proposal`。
-  2. Codex 已逐条确认课题红线、Skill 白/黑名单、写权隔离与 GB/T 7714 / 2022–2026 口径。
+  1. 入库48篇（2022–2026年44篇，M2+M3占81.3%），正文实引43篇（窗内39篇）。
+  2. 统一式 Q=0.006DvW(m/s)，按终点分列基准，20处`[待核实]`与5处`[待作者确认条件]`完备。
+  3. Gap1：对比静态/固定时延航向前瞻/离线约束逐航段预补偿（短斑块/零区/失配）。
+  4. Gap2：复用单一开源原型跑通轻量分类—处方—航段指令表—独立回读与轨迹回放。
+  5. Tier1限模拟执行；机型/固件/协议/沉积/防效归Tier2`[待作者确认条件]`。
 - **当前未决分歧/待办事项（限 3 条）**：
-  1. 合并两份 CSV 矩阵并统计 2022–2026 年前沿文献数（需 ≥ 20 篇）。
-  2. 产出 `lit_index.md` 与 `docs/01_survey.md` 并进入 Codex 红队评审。
-- **下一会话启动动作**：阅读 `MASTER_PROMPT.md` Stage 1 规则与本文件，继续推进 `lit_index.md` 与 `docs/01_survey.md`。
+  1. 基于锁定Gap1/2凝练2–3个“小巧思”创新点并通过Codex五维审计。
+- **下一会话启动动作**：读`MASTER_PROMPT.md` Stage2规则及两份锁定文件，用新Codex会话起草`docs/02_innovations.md`。
