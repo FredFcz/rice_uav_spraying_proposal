@@ -4,3 +4,30 @@ __pycache__/
 .venv/
 ~$*.docx
 ~$*.pptx
+
+# Large literature, imagery, and dataset binaries (MASTER_PROMPT 1.2)
+*.pdf
+*.tif
+*.tiff
+*.zip
+*.tar.gz
+*.7z
+*.rar
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.onnx
+*.parquet
+
+# Logs, caches, and secrets
+*.log
+.cache/
+.pytest_cache/
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*token*
+

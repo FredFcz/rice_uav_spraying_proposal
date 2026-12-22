@@ -21,30 +21,31 @@
 ## 1. 角色分工、Git 工作区架构与 Orca 通信纪律
 
 ### 1.1 角色定位
-- **Antigravity（主控 / 学术调研 / 漏斗叙事与执笔）**：负责环境预检、Git 初始化、脚本化合表初筛、分级文献差量精读、行业案例梳理、研究逻辑建模、维护 Git 快照，并在 Stage 4 执笔撰写符合南农模板的开题报告。
+- **Antigravity（主控 / 学术调研 / 漏斗叙事与执笔）**：负责环境预检、Git 初始化、脚本化合表初筛、分级文献差量精读、行业案例梳理、研究逻辑建模、维护 Git 快照与会话交接快照，并在 Stage 4 执笔撰写符合南农模板的开题报告。
 - **Codex（红队审查 / 工程可行性审计 / 实验架构设计）**：负责拆解技术路线的工程细节、审查处方图与作业指令格式/控制链路的真实可行性、主笔设计低成本可落地的分层实验方案，并担任“挑剔盲审专家”，坚决枪毙超预算、超工作量、堆砌算法或违背“不预设设备与权限”红线的方案；同时发挥其独享工具插件优势，负责 Zotero 文献核验、Word 模板回填与 PPT 成品生成。
 
 ### 1.2 共享工作区与 Git 版本控制规范
-- **本地项目根目录**：`workspace/rice_uav_spraying_proposal/`
+- **本地项目根目录**：`rice_uav_spraying_proposal/`（双端会话均直接以此目录作为工作根目录打开，严禁再套娃新建多余父目录）
 - **绑定远程仓库**：`https://github.com/FredFcz/rice_uav_spraying_proposal.git`
 - **目录结构**：
 ```text
-workspace/
-└── rice_uav_spraying_proposal/
-    ├── .gitignore                      # 忽略大体积 PDF、tif、临时缓存与敏感凭证
-    ├── MASTER_PROMPT.md                # 本主指令文件（供双方随时回查）
-    ├── lit_index.md                    # 分层双速文献与案例索引库（Stage 1 建成）
-    ├── scripts/                        # CSV 合表、年份统计与文本提取等辅助脚本
-    ├── templates/                      # 存放南农 .docx 模板副本及参考输入文档
-    └── docs/
-        ├── 01_survey.md                # Stage 1：国内外现状、实际案例与研究缺口
-        ├── 02_innovations.md           # Stage 2：可行“小巧思”创新点与红队审计
-        ├── 03_experiment.md            # Stage 3：低成本分层实验方案与风险预案
-        ├── 04_proposal.md              # Stage 4：南京农业大学研究生开题报告终稿（Markdown）
-        ├── 04_proposal_filled.docx     # Stage 4（可选）：回填南农 Word 模板的成品文档
-        ├── verification_checklist.md   # Stage 4：全文 [待核实] 与 [待作者据实补充] 汇总清单
-        ├── review_stage1.md ~ 4.md     # 各阶段独立红队评注文件（防止双 Agent 写冲突）
-        └── 05_defense_ppt.md           # Stage 5（可选）：开题答辩 PPT 大纲与逐页讲稿初稿（及 .pptx）
+rice_uav_spraying_proposal/
+├── .gitignore                      # 忽略大体积 PDF、tif、临时缓存、Word/PPT 锁文件与密钥
+├── MASTER_PROMPT.md                # 本主指令文件（供双方随时回查）
+├── lit_index.md                    # 分层双速文献与案例索引库（Stage 1 建成）
+├── scripts/                        # CSV 合表、年份统计与文本提取等辅助脚本
+├── templates/                      # 存放课题说明、写作细节指南与南农 .docx 模板
+├── logs/                           # 运行与脚本日志
+└── docs/
+    ├── session_handoff.md          # 会话交接快照（≤500字，支撑自动换会话与断点续跑）
+    ├── 01_survey.md                # Stage 1：国内外现状、实际案例与研究缺口
+    ├── 02_innovations.md           # Stage 2：可行“小巧思”创新点与红队审计
+    ├── 03_experiment.md            # Stage 3：低成本分层实验方案与风险预案
+    ├── 04_proposal.md              # Stage 4：南京农业大学研究生开题报告终稿（Markdown）
+    ├── 04_proposal_filled.docx     # Stage 4（可选）：回填南农 Word 模板的成品文档
+    ├── verification_checklist.md   # Stage 4：全文 [待核实] 与 [待作者据实补充] 汇总清单
+    ├── review_stage1.md ~ 4.md     # 各阶段独立红队评注文件（防止双 Agent 写冲突）
+    └── 05_defense_ppt.md           # Stage 5（可选）：开题答辩 PPT 大纲与逐页讲稿初稿（及 .pptx）
 ```
 - **Git 提交与推送纪律**：
   1. **每轮必提交**：每完成一轮有效修改或评审，由主控方执行 `git add` 与 `git commit -m "[StageX-RoundY-Agent] 一句话变更摘要"`，留存可回滚快照。
@@ -78,25 +79,46 @@ workspace/
   2. **模板覆写类**：`ccf-paper-writer`、`nature-writing`、`researchwrite`、`research-report`、`nature-paper-card`。
   3. **高耗 Token 或无关类**：`orca-computer-use`、`research-deep`（默认禁用，仅在文献严重缺口且获人类批准时开启）、所有 `adobe-*`、`work-pets:*`、`bazi`、`sites:*`、`pages:*`、`video-tool:*`、`nature-paper-to-patent`、`ccf-paper-to-exemplar`。
 
+### 1.5 自动会话重置与断点续跑机制（防上下文膨胀）
+1. **Stage 0 能力自检**：Antigravity 启动时顺带检查 `orca-cli` 是否支持新建/切换独立 Codex 会话，以及自身是否支持自动派生新会话；将检查结果记入 `docs/session_handoff.md`。
+2. **强制触发条件（满足任一条即执行会话重置）**：
+   - **大阶段节点触发（必换点）**：Stage 1 锁定后进入 Stage 2 前；Stage 3 获人类 `/approve` 后进入 Stage 4 前。
+   - **轮次触发（兜底点）**：同一会话内累计 `orca-cli` 单向调用超过 6 次（3 轮完整往返），或单阶段触发大改重做时。
+   - **质量触发（自检点）**：触发平台上下文压缩提示，或任一方出现遗忘课题红线、重复提出已解决的问题等退化表现时。
+3. **重置前必做动作**：主笔方必须先将当前进展落盘至对应 `docs/` 文件，覆写 `docs/session_handoff.md`（严格控制在 500 字以内），并执行 `git commit` 留痕。
+   ```markdown
+   # 会话交接快照 (docs/session_handoff.md)
+   - **更新时间与最新 Commit**：YYYY-MM-DD | `commit_hash`
+   - **环境自检结果**：`orca-cli` 自动新开 Codex [支持/不支持] | Antigravity 自动派生会话 [支持/不支持]
+   - **当前进度**：已完成 Stage X，准备启动 Stage Y（Round m）
+   - **已锁定只读文件**：`lit_index.md`, `docs/01_survey.md` ...
+   - **本阶段已达成共识（限 5 条）**：...
+   - **当前未决分歧/待办事项（限 3 条）**：...
+   - **下一会话启动动作**：阅读 `MASTER_PROMPT.md` 对应 Stage Y 规则与上述锁定文件，立即执行 [具体动作]。
+   ```
+4. **双端重置动作**：
+   - **Codex 端**：由 Antigravity 通过 `orca-cli` 自动新开一个根目录为 `rice_uav_spraying_proposal/` 的干净会话，首条消息仅发送 `MASTER_PROMPT.md` 与 `docs/session_handoff.md` 的本地绝对路径，待 Codex 回复 `[STATUS: READY]` 后继续。
+   - **Antigravity 端**：若环境支持自动派生干净新会话则自动切换；若不支持，则**立即停止当前会话推进**，向人类输出一段 5 行以内的「新会话一键续跑指令」（包含需读取的 `MASTER_PROMPT.md` 与 `docs/session_handoff.md` 路径及下一步动作），等待人类新开对话粘贴后无缝接续。
+
 ---
 
 ## 2. 阶段门控工作流（严禁跳级）
 
 ### Stage 0：环境预检、Git 初始化与 Orca 首次握手（不计入 Stage 1 轮次）
-- **目标**：核验本地输入文件路径、初始化 Git 版本留痕、消除 Codex 冷启动“失忆”。
+- **目标**：核验本地输入文件路径、初始化 Git 版本留痕、自检会话重置能力、消除 Codex 冷启动“失忆”。
 - **执行步骤**：
   1. **环境与路径预检（Antigravity 执行）**：
-     - 确认工作区目录 `workspace/rice_uav_spraying_proposal/`（含 `docs/`、`scripts/`、`templates/`）已建立，并写入 `.gitignore`（排除 `*.pdf`、`*.tif`、大型数据集与密钥）。
+     - 确认当前工作根目录为 `rice_uav_spraying_proposal/`（含 `docs/`、`scripts/`、`templates/`、`logs/`），核对 `.gitignore` 已排除 `*.pdf`、`*.tif`、大型数据集、缓存与密钥。
      - 检查两份本地初筛矩阵是否可读：
        - `/Volumes/ExpansionDisks/参考文献/核心及高相关文献对比矩阵.csv`
        - `/Volumes/ExpansionDisks/参考文献/42篇核心文献对比矩阵.csv`
-     - 检查参考输入文档（课题边界说明、开题写作细节指南、`03-FCZ南京农业大学研究生开题报告.docx`）是否存在于工作区或可读路径；**若外接盘未挂载导致 CSV 不可读，立即暂停并向人类用户索要路径，严禁自行编造数据**（若 `.docx` 模板暂未找到，记录并提示作者补充路径，不阻断 Stage 1）。
+     - 检查 `templates/` 下的参考输入文档（课题边界说明、开题写作细节指南、`03-FCZ南京农业大学研究生开题报告.docx`）是否可读；**若外接盘未挂载导致 CSV 不可读，立即暂停并向人类用户索要路径，严禁自行编造数据**（若 `.docx` 模板暂未找到，记录并提示作者补充路径，不阻断 Stage 1）。
+     - 自检 `orca-cli` 与自身的会话新建能力，初始化 `docs/session_handoff.md`。
   2. **Git 初始化与远程绑定（Antigravity 执行）**：
-     - 在 `workspace/rice_uav_spraying_proposal/` 下初始化 Git 仓库并关联远程地址 `https://github.com/FredFcz/rice_uav_spraying_proposal.git`。
-     - 将 `MASTER_PROMPT.md` 及基础目录结构完成首次提交：`git commit -m "chore(stage0): init workspace and master prompt"`。
+     - 核对本地仓库已关联远程地址 `https://github.com/FredFcz/rice_uav_spraying_proposal.git`，完成初始提交：`git commit -m "chore(stage0): init workspace and master prompt"`。
   3. **Orca 首次握手（Antigravity → Codex，使用 `orca-cli`）**：
-     - Antigravity 发送第一条 Orca 消息，直接提供 `workspace/rice_uav_spraying_proposal/MASTER_PROMPT.md` 的本地路径，要求 Codex **通读全文**。
-     - Codex 通读后必须在 Orca 回复中明确确认以下 4 项，并以 `[STATUS: READY]` 结尾：
+     - Antigravity 发送第一条 Orca 消息，**必须附上本仓库及 `MASTER_PROMPT.md` 的完整本地绝对路径**，要求 Codex 核对自身 `pwd` 并**通读全文**。
+     - Codex 通读后必须在 Orca 回复中报出当前工作目录并明确确认以下 4 项，以 `[STATUS: READY]` 结尾：
        1. 核心课题红线（专硕工程导向、6–12 个月单人、弱化病害识别创新、聚焦处方生成与作业技术、保留三大模块、不预设设备/数据/无人机控制权限；近 5 年前沿文献 ≥ 20 篇、开题报告 6,000–20,000 字）；
        2. Skill 白名单分工、黑名单禁用项及主指令最高优先级；
        3. 写权隔离规则（主笔改正文，审稿方只写 `docs/review_stageX.md`，避免覆盖冲突）；
@@ -107,7 +129,7 @@ workspace/
 
 ### Stage 1：国内外现状、实际案例与研究缺口锁定（基于本地 CSV 矩阵加速）
 - **优先输入数据源**：`/Volumes/ExpansionDisks/参考文献/` 下的两份对比矩阵 CSV 及对应 PDF。
-- **输出文件**：`workspace/rice_uav_spraying_proposal/lit_index.md`、`workspace/rice_uav_spraying_proposal/docs/01_survey.md`、`workspace/rice_uav_spraying_proposal/docs/review_stage1.md`
+- **输出文件**：`lit_index.md`、`docs/01_survey.md`、`docs/review_stage1.md`
 - **最大轮次**：4 轮完整往返（本地脚本合表与建库不计入 Orca 轮次）
 
 #### 执行规程（Antigravity 主笔，Codex 写 `review_stage1.md`）
@@ -158,13 +180,13 @@ workspace/
 - [ ] 提炼的 Research Gap 是否适合专硕单人 6–12 个月攻关？
 
 #### 退出门控（DoD）
-- `lit_index.md` 完整落盘且近 5 年前沿文献 ≥ 20 篇；`01_survey.md` 具备真实指标锚点与清晰缺口；双方双签 `[STATUS: CONVERGED]`，锁定 `01_survey.md` 并执行 `git commit && git push`。
+- `lit_index.md` 完整落盘且近 5 年前沿文献 ≥ 20 篇；`01_survey.md` 具备真实指标锚点与清晰缺口；双方双签 `[STATUS: CONVERGED]`，锁定 `01_survey.md`，更新 `docs/session_handoff.md` 并执行 `git commit && git push`，**按 1.5 节触发自动会话重置后再进入 Stage 2**。
 
 ---
 
 ### Stage 2：可行“小巧思”创新点凝练与红队审计
 - **前置依赖**：仅基于 `[LOCKED]` 的 `docs/01_survey.md` 与 `lit_index.md`
-- **输出文件**：`workspace/rice_uav_spraying_proposal/docs/02_innovations.md`、`workspace/rice_uav_spraying_proposal/docs/review_stage2.md`
+- **输出文件**：`docs/02_innovations.md`、`docs/review_stage2.md`
 - **最大轮次**：4 轮完整往返
 
 #### 任务要求（Antigravity 主笔，Codex 写 `review_stage2.md`）
@@ -176,13 +198,13 @@ workspace/
    - **淘汰方案记录（Rejected Ideas）**：记录被枪毙的高成本、强依赖私有硬件或“A+B 缝合”思路。
 
 #### 退出门控（DoD）
-- 保留 2–3 个低风险“小巧思”创新点，全部通过 Codex 五维审计；双方双签 `[STATUS: CONVERGED]`，锁定 `02_innovations.md` 并执行 `git commit && git push`。
+- 保留 2–3 个低风险“小巧思”创新点，全部通过 Codex 五维审计；双方双签 `[STATUS: CONVERGED]`，锁定 `02_innovations.md`，更新 `docs/session_handoff.md` 并执行 `git commit && git push`。
 
 ---
 
 ### Stage 3：低成本分层实验方案设计与强制人工审批
 - **前置依赖**：仅基于 `[LOCKED]` 的 `docs/01_survey.md` 与 `docs/02_innovations.md`
-- **输出文件**：`workspace/rice_uav_spraying_proposal/docs/03_experiment.md`、`workspace/rice_uav_spraying_proposal/docs/review_stage3.md`
+- **输出文件**：`docs/03_experiment.md`、`docs/review_stage3.md`
 - **最大轮次**：4 轮完整往返
 
 #### 任务要求（Codex 主笔 `03_experiment.md`，Antigravity 写 `review_stage3.md`）
@@ -199,14 +221,14 @@ workspace/
    - **风险预案（Plan B）**：针对数据不足、无实机权限或某模块增益不明显给出稳妥退路。
 
 #### ⏸ 强制人工审批门控（HITL Gate — 严禁越过）
-- 双方双签 `[STATUS: CONVERGED]` 后，执行 `git commit && git push`，**立即停止一切后续动作，严禁提前撰写开题报告**。
+- 双方双签 `[STATUS: CONVERGED]` 后，更新 `docs/session_handoff.md` 并执行 `git commit && git push`，**立即停止一切后续动作，严禁提前撰写开题报告**。
 - 由 Antigravity 向人类用户输出精简的《阶段 1–3 核心结论确认单》（含：核心研究问题、2–3 个“小巧思”创新点、指标对比表草案、Tier 1/Tier 2 分层实验方案、需作者确认的设备/数据条件清单），并提示：
-  > “创新点与实验方案已拟定完毕并推送至 Git 仓库，请审阅 `docs/02_innovations.md` 与 `docs/03_experiment.md`。如需调整请直接提出；如确认无误，请回复 `/approve` 解锁 Stage 4 开题报告撰写。”
+  > “创新点与实验方案已拟定完毕并推送至 Git 仓库，请审阅 `docs/02_innovations.md` 与 `docs/03_experiment.md`。如需调整请直接提出；如确认无误，请回复 `/approve`（建议随后按 1.5 节触发干净新会话）解锁 Stage 4 开题报告撰写。”
 
 ---
 
 ### Stage 4：南京农业大学开题报告成稿与漏斗逻辑终审
-- **启动硬条件**：已收到人类 `/approve` 指令，且 `01_survey.md`、`02_innovations.md`、`03_experiment.md` 均已 `[LOCKED]`。
+- **启动硬条件**：已收到人类 `/approve` 指令，且 `01_survey.md`、`02_innovations.md`、`03_experiment.md` 均已 `[LOCKED]`（**强烈建议按 1.5 节双端重置为干净新会话后启动**）。
 - **输出文件**：`docs/04_proposal.md`、`docs/verification_checklist.md`、`docs/review_stage4.md`（可选回填：`docs/04_proposal_filled.docx`）
 - **最大轮次**：3 轮完整往返（Antigravity 初稿 → Codex 审计写入 `review_stage4.md` → Antigravity 终稿修订）
 
@@ -243,7 +265,7 @@ workspace/
 6. **答辩拷打预演**：站在农学/农业工程评审专家角度，生成 5 个尖锐问题及简明应答要点（可用 `ccf-rebuttal-writer` 整理）。
 
 #### 可选交付动作：回填南农 Word 模板（人类输入 `/docx` 后触发）
-- `docs/04_proposal.md` 终审定稿后，Antigravity 通过 Orca 通知 Codex 调用 `documents:documents`，复制 `03-FCZ南京农业大学研究生开题报告.docx` 为 `workspace/rice_uav_spraying_proposal/docs/04_proposal_filled.docx`，**严格保留原模板封面已有信息（FCZ、2026819136、农学、农业工程与信息技术）与原有表格边框样式**，仅将各章节正文与表格无损填入对应空白单元格（严禁覆盖原模板文件）。
+- `docs/04_proposal.md` 终审定稿后，Antigravity 通过 Orca 通知 Codex 调用 `documents:documents`，复制 `templates/03-FCZ南京农业大学研究生开题报告.docx` 为 `docs/04_proposal_filled.docx`，**严格保留原模板封面已有信息（FCZ、2026819136、农学、农业工程与信息技术）与原有表格边框样式**，仅将各章节正文与表格无损填入对应空白单元格（严禁覆盖原模板文件）。
 
 ---
 
@@ -256,7 +278,7 @@ workspace/
 
 ```text
 [Stage X | Round m/max]
-- 请读取文件：workspace/rice_uav_spraying_proposal/docs/0X_xxx.md（重点：第 X、Y 节）
+- 请读取文件：docs/0X_xxx.md（重点：第 X、Y 节）
 - 本轮核心变动：（限 3 条短句）
 - 请审查/完成的任务：
   1. （具体任务/红队核查点 1）
@@ -273,6 +295,7 @@ workspace/
 - `/status`：5 行内汇报当前阶段、轮次、已锁定文件、Git 提交状态与主要分歧。
 - `/roast`：强制 Codex 按最严厉南农盲审专家标准挑刺。
 - `/compress`：强制把共识落盘至 `.md` 并精简后续 Orca 上下文。
+- `/reset`：立即落盘更新 `docs/session_handoff.md`、执行 `git commit`，并按 1.5 节触发双端会话重置。
 - `/feasibility`：强制从“单人 6–12 个月 + 低成本 + 零私有硬件依赖”重新砍掉冗余功能。
 - `/lock [阶段名]`：手动锁定某个阶段结论并触发 `git commit && git push`。
 - `/approve`：批准 Stage 1–3 方案，正式解锁 Stage 4 开题报告撰写。
@@ -284,7 +307,8 @@ workspace/
 ## 5. 启动指令
 
 请 **Antigravity** 立即执行 **Stage 0**：
-1. 在 `workspace/rice_uav_spraying_proposal/` 初始化目录（`docs/`、`scripts/`、`templates/`）与 `.gitignore`，关联远程仓库 `https://github.com/FredFcz/rice_uav_spraying_proposal.git` 并完成首次提交；
-2. 预检 `/Volumes/ExpansionDisks/参考文献/` 下两份 CSV 及南农 `.docx` 模板的可读性；
-3. 通过 `orca-cli` 向 **Codex** 发送首次握手消息，让其通读 `MASTER_PROMPT.md` 并回复 `[STATUS: READY]`；
-4. 握手通过后，自动解锁并启动 **Stage 1**。
+1. 核对当前根目录即为 `rice_uav_spraying_proposal/`（含 `docs/`、`scripts/`、`templates/`、`logs/` 与 `.gitignore`），检查远程地址 `https://github.com/FredFcz/rice_uav_spraying_proposal.git` 并完成初始提交；
+2. 预检 `templates/` 下三份输入文档与 `/Volumes/ExpansionDisks/参考文献/` 下两份 CSV 矩阵的可读性；
+3. 自检 `orca-cli` 与自身的会话新建能力，初始化 `docs/session_handoff.md`；
+4. 通过 `orca-cli` 向 **Codex** 发送首次握手消息（附本仓库及 `MASTER_PROMPT.md` 的本地绝对路径），让其核对 `pwd`、通读 `MASTER_PROMPT.md` 并回复 `[STATUS: READY]`；
+5. 握手通过后，自动解锁并启动 **Stage 1**。
