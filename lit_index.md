@@ -1,7 +1,7 @@
 # 文献与实际案例分级索引库 (lit_index.md) [LOCKED]
 
-> **锁定状态**：`[LOCKED]` | Stage 1 Round 3/4 双签 `[STATUS: CONVERGED]`（Antigravity & Codex，2026-12-22）| 只读文件，回改需获人类批准。
-> 统计摘要：总入库文献 48 篇（由 `/Volumes/ExpansionDisks/参考文献/` 两份 CSV 按编号优先、原始文件名兜底合并得到 114 条合并记录后，按课题边界严选；48/48 篇均可在本地文献目录定位原件） | 近 5 年（2022–2026）前沿文献 44 篇（要求 ≥ 20 篇；剔除预印本 L07、会议文献 L01 与全部 Partial 后仍保留 36 篇窗内期刊文献） | Perfect-A 12 篇 / Perfect-B 26 篇 / Partial 10 篇 | 模块配比：模块 1（健康分类）9 篇（18.8%） / 模块 2（处方与作业指令）20 篇（41.7%） / 模块 3（闭环作业系统）19 篇（39.6%），模块 2+3 占比 81.3%（39/48 = 81.25%）
+> **锁定状态**：`[LOCKED + Phase 2 极小增补]` | 原 48 条索引（L01–L48）保持 Stage 1 双签锁定不变；2026-12-23 Phase 2 仅依据 Phase 1 闸门裁决在末尾极小增补 3 条农艺背景与适用边界文献（L49–L51），原编号不变、不扩展综述范围。
+> 统计摘要：原入库文献 48 篇（L01–L48，近 5 年 2022–2026 前沿文献 44 篇 ≥ 20 篇，Perfect-A 12 / Perfect-B 26 / Partial 10，模块 2+3 占 81.3%）+ Phase 2 极小增补农艺边界文献 3 篇（L49–L51，均经 OpenAlex 实核 DOI 与摘要，仅作 I1 空间聚集背景与外推边界限定），合计 51 篇。
 
 ---
 
@@ -57,6 +57,9 @@
 | L46 | Partial | 模块 3 | Poss 等, 2026 | GNSS轨迹台架复现+日志/实测比对 | 田间与台架平均相对误差分别2.16%、3.29%；动态整行流量计RMSE 7.2%、7.7% | 地面ISOBUS机，原文将单格局部错位细化列为后续工作 | 本地PDF(C04) |
 | L47 | Partial | 模块 3 | Wen 等, 2018 | 离线格表+NMEA匹配+PID-PWM仿真 | Simulink阶跃滞后~300 ms；单喷头拟合+50 ms霍尔反馈闭环 | 2018年人工随机处方，仅借鉴嵌入式/仿真控制结构 | 本地PDF(C37) |
 | L48 | Partial | 模块 3 | Huang 等, 2023 | DJI T20水稻大田参数组合与粒径测试 | 常规均匀喷施（明言缺VRS），表1/表3测压力-喷嘴-粒径组合与防效 | 未直接测相邻格跳档切换或由此引发的漂移 | 本地PDF(C20) |
+| L49 | 农艺增补 | 模块 2（I1 背景） | Guo 等, 2018 | 中国三尺度稻瘟病空间自相关与热点 | 中国6块稻田实测田间尺度空间自相关影响范围5–10 m（区域399–1080 km） | 仅证田间局域空间聚集形态，不推导连通面积阈值或大斑必加药 | OpenAlex实核(DOI) |
+| L50 | 农艺增补 | 模块 2（I1 背景） | Savary 等, 2001 | 农户稻田纹枯病时空聚集与中心扩展 | 各样方尺度C(α)与β-二项θ均显强聚集，初侵染菌核均匀仍发展为近邻接触病斑中心 | 仅证发病中心聚集扩展机制，不直接推导二分类加药档位 | OpenAlex实核(DOI) |
+| L51 | 农艺增补 | 模块 2（I1 边界） | Yang, 2020 | 遥感与精准农业病害定点变量适用边界 | 明确指出定点变量杀菌施药适用于空间较稳定病害，快速跨田传播病害仍宜传统均喷 | 警示快传病害与早发分散小斑场景下激进停喷/忽视小斑的漏防边界 | OpenAlex实核(DOI) |
 
 ---
 
@@ -210,3 +213,15 @@
 | L46 | POSS B, SHARIPOV G M, TSOULIAS N, et al. A novel test methodology for evaluating prescription-map-based ISOBUS variable rate sprayers in viticulture[J]. Computers and Electronics in Agriculture, 2026, 253: 112209. DOI: 10.1016/j.compag.2026.112209. (本地PDF: C04) | 模块 3 | 第 2.2–2.4 节（p.5–7）与结果（p.13–14） | **借鉴实物台架轨迹复现思路开展软件回放**：原文通过实体台架复现 GNSS 轨迹并配对田间实测比对处方/日志/输出（田间与台架平均相对误差分别 2.16%、3.29%，动态整行流量计 RMSE 分别 7.2%、7.7%），指出整行统计易掩盖局部错位、细化至单格是关键后续方向。 |
 | L47 | WEN S, ZHANG Q, DENG J, et al. Design and experiment of a variable spray system for unmanned aerial vehicles based on PID and PWM control[J]. Applied Sciences, 2018, 8(12): 2482. DOI: 10.3390/app8122482. (本地PDF: C37) | 模块 3 | p.7 式 1、p.9 与图 12（p.10–11） | 借鉴“离线经纬度+剂量格表 → NMEA 定位匹配 → 单喷头流量-占空比拟合 + 50 ms 霍尔反馈 PID-PWM”低成本控制结构与 Simulink 阶跃仿真范式（未加 PID 滞后约 300 ms）。 |
 | L48 | HUANG Z, WANG C, WONGSUK S, et al. Field evaluation of a six-rotor unmanned agricultural aerial sprayer: effects of application parameters on spray deposition and control efficacy against rice planthopper[J]. Pest Management Science, 2023, 79(11): 4664-4678. DOI: 10.1002/ps.7666. (本地PDF: C20) | 模块 3 | p.3 表 1 与 p.5 表 3 | 原文为常规均匀喷施（明言缺少变量施药系统），表 1/表 3 给出 DJI T20 不同喷液量/航速/航高对应的喷嘴数、压力与雾滴粒径谱测试结果，为本课题约束处方流量可行包络提供机型参数参考（未直接测相邻格跳档漂移）。 |
+
+---
+
+## 四、Phase 2 极小增补：I1 农艺空间聚集与适用边界文献（L49–L51）
+
+> 本节仅响应 Phase 1 证据闸门与 Codex 裁决，补充 3 篇经 **OpenAlex API 实核 DOI、刊期元数据与摘要**的同行评议农艺/植保文献（尚未精读全文 PDF，仅据此限定于背景与外推边界引述，不展开超摘要的定量细节）；原 L01–L48 编号与内容完全不变，不用于扩展综述篇幅。
+
+| 编号 | 标准引用信息（GB/T 7714，OpenAlex 实核） | 证据用途 | 实核关键结论 | 严格外推边界（禁止过度引申） |
+| :--- | :--- | :--- | :--- | :--- |
+| **L49** | GUO F, CHEN X, LU M, et al. Spatial analysis of rice blast in China at three different scales[J]. Phytopathology, 2018, 108(11): 1276-1286. DOI: 10.1094/PHYTO-01-18-0006-R. | I1 田间空间聚集背景 | 对中国 6 块稻田开展田间尺度地统计分析，检测到稻瘟病发病率存在 **5–10 m** 局域空间自相关影响范围（区域尺度 399–1,080 km），反映田间发病中心受短距离孢子扩散驱动。 | 仅支持“大田真实稻瘟病在米级至 10 m 尺度具局域空间聚集而非随机单像元噪点”；**不可直接推导连通面积阈值，亦不证明大斑单位面积必须施加更高剂量**。 |
+| **L50** | SAVARY S, CASTILLA N P, WILLOCQUET L. Analysis of the spatiotemporal structure of rice sheath blight epidemics in a farmer's field[J]. Plant Pathology, 2001, 50(1): 53-68. DOI: 10.1046/j.1365-3059.2001.00531.x. | I1 发病中心聚集与近邻扩展背景 | 菲律宾农户稻田雨/旱两季田间网格观测表明，即便移栽期土壤初侵染菌核呈非聚集分布，水稻纹枯病流行期在各样方尺度均经 $C(\alpha)$ 与 $\beta$-二项参数 $\theta$ 检出显著强聚集，形成局域病斑中心并借冠层株间接触扩展。 | 仅支持“连片病斑中心在田间真实存在且具近邻扩展特征”，为区分连片斑块与孤立噪点提供背景；**不直接推导二分类遥感图的特定提档幅度或田间用药限量**。 |
+| **L51** | YANG C. Remote sensing and precision agriculture technologies for crop disease detection and management with a practical application example[J]. Engineering, 2020, 6(5): 528-532. DOI: 10.1016/j.eng.2019.10.015. | I1 适用条件与失效边界反面警示 | 评述遥感与变量施药在作物病害防控中的应用条件，明确指出：定点变量杀菌施药适用于空间分布相对稳定的病害，而对于可快速跨田传播的病害，传统全田均匀施药更为稳妥。 | 明确划定本课题 I1 的农艺失效边界——对快速气流传播或早发分散小斑高风险情景（对应 `neg` 反相关压力情景），激进停喷或忽视分散小斑存在漏防风险，须保留关闭聚集提档开关。 |

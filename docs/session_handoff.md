@@ -1,6 +1,4 @@
 # 会话交接快照
-- **进度**：2026-12-22 | **Stage 1–4 全部双签 `[STATUS: CONVERGED]` 锁定**（Stage 4 R3/3，稿本 `38bf6f1`）
-- **锁定只读**：`lit_index.md`、`01_survey.md`、`02_innovations.md`、`03_experiment.md`、`04_proposal.md`、`verification_checklist.md`、`review_stage4.md`
-- **Codex**：`orca_session_id:c36eec9a-ad31-494d-baeb-1a0e4c7aaaa8`
-- **达标**：全文13,857字（现状1,588、综述3,646）；48篇GB/T 7714（近5年44篇）；L1步长0.1m/1–5m；13待填+11待核入清单；T50/曲线/田试归Tier2。
-- **下一步**：补13处`[待填写]`后可`/docx`回填Word，或`/ppt`启Stage 5。
+- **分支**：2026-12-23｜`proposal-revision-20261223`（`e1b287f`，`main` 未动，未 commit）。本轮未改 `01_survey`/`lit_index`；冻结判据与种子 `300–323` 未触。
+- **P5 补改**：三亚研究院稻田可用（2027-03 窗口，面积待确认）；大疆系列可协调（是否 T50 待确认，飞手/账号同协调，T50 降级候选预案、不同须重核）；空地清水可行。3 月前完公开管线/锁机型/备包，3 月窗口实证（第 9 月止损）。
+- **终检与定稿**：`04` 1–7 章 **11,661 字**（`<12,000`），六文机型口径全降级/原引（0 未限定），Codex R3（`1m18s`，`P0=0`）签署 **`APPROVED`** 同意再次三方定稿，待 Muse/诺诺终批。
